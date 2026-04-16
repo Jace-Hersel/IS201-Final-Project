@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>What Boxer Are You?</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        <style>
+            :root {
+                --bg: #0d0d0f;
+                --panel: rgba(20, 20, 24, 0.92);
+                --panel-soft: rgba(255, 255, 255, 0.04);
+                --ink: #f7f2e9;
+                --muted: #b7b2aa;
+                --red: #d64045;
+                --gold: #c89a3d;
+                --line: rgba(255, 255, 255, 0.1);
+                --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                font-family: "Inter", sans-serif;
+                color: var(--ink);
+                background:
+                    radial-gradient(circle at top left, rgba(214, 64, 69, 0.2), transparent 28%),
+                    radial-gradient(circle at top right, rgba(200, 154, 61, 0.12), transparent 22%),
+                    linear-gradient(180deg, #111113 0%, #09090b 100%);
+            }
+
+            a {
+                color: inherit;
+            }
+
+            .page-shell {
+                max-width: 1240px;
+                margin: 0 auto;
+                padding: 1.25rem;
+            }
+
+            .topbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 1.5rem;
+                font-size: 0.95rem;
+                color: var(--muted);
+            }
+
+            .topbar a {
+                text-decoration: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .hero {
+                position: relative;
+                overflow: hidden;
+                padding: 4.2rem 2rem 3rem;
+                border: 1px solid var(--line);
+                border-radius: 28px;
+                background:
+                    linear-gradient(135deg, rgba(214, 64, 69, 0.14), rgba(255, 255, 255, 0.02)),
+                    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+                box-shadow: var(--shadow);
+            }
+
+            .hero::before {
+                content: "";
+                position: absolute;
+                inset: auto -4rem -5rem auto;
+                width: 18rem;
+                height: 18rem;
+                background: radial-gradient(circle, rgba(214, 64, 69, 0.18), transparent 68%);
+                pointer-events: none;
+            }
+
+            .eyebrow,
+            h1,
+            h2,
+            h3 {
+                font-family: "Antonio", sans-serif;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                margin-top: 0;
+            }
+
+            .eyebrow {
+                color: var(--gold);
+                font-size: 0.95rem;
+                margin-bottom: 1rem;
+            }
+
+            h1 {
+                max-width: 9ch;
+                margin-bottom: 1rem;
+                font-size: clamp(3.2rem, 8vw, 6.7rem);
+                line-height: 0.92;
+            }
+
+            .hero p {
+                max-width: 700px;
+                margin: 0;
+                font-size: 1.08rem;
+                line-height: 1.8;
+                color: var(--muted);
+            }
+
+            .layout {
+                display: grid;
+                grid-template-columns: minmax(320px, 520px) minmax(320px, 1fr);
+                gap: 1.5rem;
+                margin-top: 1.5rem;
+            }
+
+            .panel {
+                border: 1px solid var(--line);
+                border-radius: 24px;
+                background: var(--panel);
+                box-shadow: var(--shadow);
+            }
+
+            .quiz-panel,
+            .results-panel {
+                padding: 1.5rem;
+            }
+
+            .panel h2 {
+                margin-bottom: 0.4rem;
+                font-size: 2rem;
+            }
+
+            .panel-intro {
+                margin: 0 0 1.5rem;
+                color: var(--muted);
+                line-height: 1.7;
+            }
+
+            .form-grid {
+                display: grid;
+                gap: 1rem;
+            }
+
+            .field {
+                padding: 1rem;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 18px;
+                background: var(--panel-soft);
+            }
+
+            .field label,
+            .field legend {
+                display: block;
+                margin-bottom: 0.65rem;
+                font-weight: 700;
+                color: #fff7ea;
+            }
+
+            .field small {
+                display: block;
+                margin-top: 0.45rem;
+                color: var(--muted);
+                line-height: 1.5;
+            }
+
+            .field input,
+            .field select,
+            .field textarea {
+                width: 100%;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 12px;
+                padding: 0.9rem 1rem;
+                font: inherit;
+                color: var(--ink);
+                background: rgba(255, 255, 255, 0.05);
+            }
+
+            .field select {
+                color: #f7f2e9;
+                background-color: rgba(255, 255, 255, 0.08);
+            }
+
+            .field select option {
+                color: #111113;
+                background: #f7f2e9;
+            }
+
+            .field textarea {
+                min-height: 110px;
+                resize: vertical;
+            }
+
+            .choices {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.75rem;
+            }
+
+            .choice {
+                padding: 0.85rem 0.9rem;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 14px;
+                background: rgba(255, 255, 255, 0.03);
+            }
+
+            .choice input {
+                width: auto;
+                margin-right: 0.5rem;
+            }
+
+            .button-row {
+                display: flex;
+                gap: 0.9rem;
+                margin-top: 0.5rem;
+            }
+
+            .utility-row {
+                display: flex;
+                justify-content: flex-start;
+                gap: 0.75rem;
+                margin: 0 0 1rem;
+            }
+
+            button {
+                border: 0;
+                border-radius: 999px;
+                padding: 0.95rem 1.3rem;
+                font: inherit;
+                font-weight: 800;
+                cursor: pointer;
+                transition: transform 0.2s ease, opacity 0.2s ease;
+            }
+
+            button:hover {
+                transform: translateY(-1px);
+            }
+
+            .btn-primary {
+                color: #120b0c;
+                background: linear-gradient(135deg, var(--gold), #f0bf59);
+            }
+
+            .btn-secondary {
+                color: var(--ink);
+                background: rgba(255, 255, 255, 0.08);
+            }
+
+            .btn-random {
+                color: #fff7ea;
+                background: linear-gradient(135deg, rgba(214, 64, 69, 0.9), rgba(160, 30, 35, 0.95));
+            }
+
+            .result-placeholder,
+            .result-card {
+                min-height: 100%;
+                padding: 1.6rem;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 20px;
+                background:
+                    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
+                    rgba(255, 255, 255, 0.02);
+            }
+
+            .result-placeholder p {
+                color: var(--muted);
+                line-height: 1.8;
+            }
+
+            .match-label {
+                display: inline-block;
+                margin-bottom: 0.75rem;
+                padding: 0.35rem 0.7rem;
+                border-radius: 999px;
+                background: rgba(200, 154, 61, 0.12);
+                color: var(--gold);
+                font-size: 0.85rem;
+                font-weight: 800;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+            }
+
+            .result-card h3 {
+                margin-bottom: 0.35rem;
+                font-size: clamp(2rem, 4vw, 3.5rem);
+                line-height: 1;
+            }
+
+            .boxer-title {
+                margin: 0 0 1.2rem;
+                color: var(--muted);
+                font-size: 1rem;
+            }
+
+            .result-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 0.9rem;
+                margin: 1.25rem 0;
+            }
+
+            .stat {
+                padding: 1rem;
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.04);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+            }
+
+            .stat-label {
+                display: block;
+                margin-bottom: 0.35rem;
+                color: var(--muted);
+                font-size: 0.82rem;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+            }
+
+            .stat-value {
+                font-size: 1.05rem;
+                font-weight: 800;
+            }
+
+            .story,
+            .why-list,
+            .similar-list {
+                color: #ede7dc;
+                line-height: 1.8;
+            }
+
+            .section-title {
+                margin: 1.4rem 0 0.7rem;
+                font-family: "Antonio", sans-serif;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                font-size: 1.25rem;
+                color: var(--gold);
+            }
+
+            .why-list,
+            .similar-list {
+                margin: 0;
+                padding-left: 1.25rem;
+            }
+
+            .database-note {
+                margin-top: 1rem;
+                padding-top: 1rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+                color: var(--muted);
+                font-size: 0.95rem;
+            }
+
+            @media (max-width: 980px) {
+                .layout {
+                    grid-template-columns: 1fr;
+                }
+
+                .result-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            @media (max-width: 680px) {
+                .page-shell {
+                    padding: 1rem;
+                }
+
+                .hero {
+                    padding: 3rem 1.25rem 2.4rem;
+                }
+
+                .quiz-panel,
+                .results-panel {
+                    padding: 1rem;
+                }
+
+                .choices {
+                    grid-template-columns: 1fr;
+                }
+
+                .button-row {
+                    flex-direction: column;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="page-shell">
+            <div class="topbar">
+                <a href="index.html">Back to Resume</a>
+                <a href="scratch.html">Boxing Techniques Page</a>
+            </div>
+
+            <section class="hero">
+                <p class="eyebrow">Fight Identity Quiz</p>
+                <h1>What Boxer Are You?</h1>
+                <p>
+                    Step into the quiz, answer like a real fighter, and this app will compare your build, mentality,
+                    and style to a database of legendary boxers. Then it will tell you which famous boxer matches you best
+                    and explain exactly why.
+                </p>
+            </section>
+
+            <div class="layout">
+                <section class="panel quiz-panel">
+                    <h2>Build Your Fighter Profile</h2>
+                    <p class="panel-intro">The more honestly you answer, the stronger the match becomes.</p>
+                    <div class="utility-row">
+                        <button type="button" class="btn-random" id="randomizeQuiz">Fill With Random Fighter</button>
+                    </div>
+
+                    <form id="boxerQuiz" class="form-grid">
+                        <div class="field">
+                            <label for="height">Height</label>
+                            <input id="height" name="height" type="number" min="58" max="84" placeholder="Height in inches, like 70" required />
+                            <small>Example: `70` means 5'10".</small>
+                        </div>
+
+                        <div class="field">
+                            <label for="weight">Weight</label>
+                            <input id="weight" name="weight" type="number" min="100" max="300" placeholder="Weight in pounds" required />
+                        </div>
+
+                        <div class="field">
+                            <label for="style">Favorite Boxing Style</label>
+                            <select id="style" name="style" required>
+                                <option value="">Choose a style</option>
+                                <option value="pressure">Pressure Fighter</option>
+                                <option value="outboxer">Out-Boxer</option>
+                                <option value="counterpuncher">Counterpuncher</option>
+                                <option value="slugger">Heavy Hitter / Slugger</option>
+                                <option value="switch-hitter">Switch-Hitter</option>
+                                <option value="technician">Technical Boxer</option>
+                                <option value="inside">Inside Fighter</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="personality">Personality</label>
+                            <select id="personality" name="personality" required>
+                                <option value="">Choose your personality</option>
+                                <option value="disciplined">Disciplined and calculated</option>
+                                <option value="fearless">Fearless and intense</option>
+                                <option value="showman">Confident and flashy</option>
+                                <option value="patient">Patient and observant</option>
+                                <option value="relentless">Relentless and aggressive</option>
+                                <option value="tough">Tough and durable</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="pace">Fight Pace</label>
+                            <select id="pace" name="pace" required>
+                                <option value="">Choose your pace</option>
+                                <option value="slow">Slow and methodical</option>
+                                <option value="balanced">Balanced</option>
+                                <option value="fast">Fast and explosive</option>
+                                <option value="relentless">Nonstop pressure</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="range">Best Range</label>
+                            <select id="range" name="range" required>
+                                <option value="">Choose your range</option>
+                                <option value="outside">Long range</option>
+                                <option value="mid">Mid-range</option>
+                                <option value="inside">Inside</option>
+                                <option value="all-range">Anywhere</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="weapon">Best Weapon</label>
+                            <select id="weapon" name="weapon" required>
+                                <option value="">Choose your main weapon</option>
+                                <option value="jab">Sharp jab</option>
+                                <option value="cross">Straight right / cross</option>
+                                <option value="hook">Left hook</option>
+                                <option value="uppercut">Uppercut</option>
+                                <option value="combination">Combination punching</option>
+                                <option value="power">Single-shot power</option>
+                                <option value="defense">Defense and timing</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="defense">Defensive Preference</label>
+                            <select id="defense" name="defense" required>
+                                <option value="">Choose your defense</option>
+                                <option value="head-movement">Head movement</option>
+                                <option value="guard">High guard</option>
+                                <option value="footwork">Footwork and distance</option>
+                                <option value="counter">Slip and counter</option>
+                                <option value="chin">Take one to land one</option>
+                            </select>
+                        </div>
+
+                        <fieldset class="field">
+                            <legend>What matters most to you in a fight?</legend>
+                            <div class="choices">
+                                <label class="choice"><input type="radio" name="priority" value="control" required />Control</label>
+                                <label class="choice"><input type="radio" name="priority" value="power" />Power</label>
+                                <label class="choice"><input type="radio" name="priority" value="precision" />Precision</label>
+                                <label class="choice"><input type="radio" name="priority" value="heart" />Heart</label>
+                            </div>
+                        </fieldset>
+
+                        <div class="field">
+                            <label for="mindset">Describe your fight mindset</label>
+                            <textarea id="mindset" name="mindset" placeholder="Example: I like to break opponents down, stay composed, and attack when I see mistakes."></textarea>
+                            <small>This helps the app fine-tune the explanation it gives you.</small>
+                        </div>
+
+                        <div class="button-row">
+                            <button type="submit" class="btn-primary">Find My Boxer Match</button>
+                            <button type="reset" class="btn-secondary" id="resetQuiz">Reset Quiz</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="panel results-panel">
+                    <h2>Result</h2>
+                    <p class="panel-intro">Your match will appear here after the quiz runs through the boxer database.</p>
+                    <div id="resultMount" class="result-placeholder">
+                        <p>
+                            This app compares your answers against a built-in database of famous fighters across multiple
+                            categories like size, style, mentality, pace, range, weapons, and defense. When you submit the quiz,
+                            it will return the boxer who matches you best and explain the fit in detail.
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <script>
+            const boxerDatabase = [
+                {
+                    name: "Muhammad Ali",
+                    nickname: "The Greatest",
+                    era: "Heavyweight icon of the 1960s and 1970s",
+                    weight: 214,
+                    height: 75,
+                    style: "outboxer",
+                    personality: "showman",
+                    pace: "fast",
+                    range: "outside",
+                    weapon: "jab",
+                    defense: "footwork",
+                    priority: "control",
+                    traits: ["fast feet", "ring IQ", "elite jab", "confidence"],
+                    bio: "Muhammad Ali changed boxing with speed, charisma, and movement that heavyweights were not supposed to have. He controlled fights with footwork, rhythm, and one of the most famous jabs in boxing history.",
+                    why: "Ali is the ideal match for fighters who like to stay in control, operate from range, and win with confidence, rhythm, and intelligence instead of pure brute force."
+                },
+                {
+                    name: "Mike Tyson",
+                    nickname: "Iron Mike",
+                    era: "Explosive heavyweight champion of the late 1980s",
+                    weight: 220,
+                    height: 70,
+                    style: "pressure",
+                    personality: "fearless",
+                    pace: "relentless",
+                    range: "inside",
+                    weapon: "hook",
+                    defense: "head-movement",
+                    priority: "power",
+                    traits: ["explosive power", "inside pressure", "head movement", "intimidation"],
+                    bio: "Mike Tyson was one of the most destructive pressure fighters ever. He used compact movement, explosive entries, and brutal power shots to overwhelm opponents before they could settle in.",
+                    why: "Tyson fits fighters who want to close distance, attack with force, move their head, and impose fear with aggressive pressure."
+                },
+                {
+                    name: "Floyd Mayweather Jr.",
+                    nickname: "Money",
+                    era: "Undefeated master technician of the 2000s",
+                    weight: 150,
+                    height: 68,
+                    style: "counterpuncher",
+                    personality: "disciplined",
+                    pace: "balanced",
+                    range: "mid",
+                    weapon: "defense",
+                    defense: "counter",
+                    priority: "precision",
+                    traits: ["timing", "defense", "accuracy", "discipline"],
+                    bio: "Floyd Mayweather Jr. built an all-time career on precision, defense, and ring control. He punished mistakes, stayed composed, and made elite opponents miss over and over again.",
+                    why: "Mayweather is the best fit for boxers who stay calm, value clean counters, and trust skill, discipline, and timing more than chaos."
+                },
+                {
+                    name: "Manny Pacquiao",
+                    nickname: "PacMan",
+                    era: "Eight-division champion with relentless speed",
+                    weight: 147,
+                    height: 66,
+                    style: "switch-hitter",
+                    personality: "fearless",
+                    pace: "fast",
+                    range: "all-range",
+                    weapon: "combination",
+                    defense: "footwork",
+                    priority: "heart",
+                    traits: ["angles", "speed", "volume", "aggression"],
+                    bio: "Manny Pacquiao became legendary for fast combinations, explosive entries, and constant pressure from unusual angles. His speed and heart let him challenge naturally bigger fighters.",
+                    why: "Pacquiao matches fighters who thrive on energy, pace, combinations, and bold attacks from different angles."
+                },
+                {
+                    name: "Canelo Alvarez",
+                    nickname: "Canelo",
+                    era: "Modern pound-for-pound star and counter puncher",
+                    weight: 168,
+                    height: 68,
+                    style: "technician",
+                    personality: "patient",
+                    pace: "balanced",
+                    range: "mid",
+                    weapon: "hook",
+                    defense: "head-movement",
+                    priority: "precision",
+                    traits: ["counter punching", "body shots", "balance", "composure"],
+                    bio: "Canelo Alvarez is known for patient pressure, elite body work, and sharp counters. He stays balanced, reads opponents carefully, and makes every shot look heavy and intentional.",
+                    why: "Canelo is a strong match for fighters who prefer smart pressure, body attacks, and clean counters from a stable base."
+                },
+                {
+                    name: "Gennadiy Golovkin",
+                    nickname: "GGG",
+                    era: "Middleweight destroyer with a granite jab",
+                    weight: 160,
+                    height: 70,
+                    style: "pressure",
+                    personality: "disciplined",
+                    pace: "relentless",
+                    range: "mid",
+                    weapon: "jab",
+                    defense: "guard",
+                    priority: "power",
+                    traits: ["heavy jab", "pressure", "durability", "power"],
+                    bio: "Gennadiy Golovkin pressured opponents behind one of the hardest jabs in boxing. He cut the ring, stayed technically sound, and slowly broke fighters down with relentless force.",
+                    why: "Golovkin fits fighters who want to move forward with structure, discipline, and heavy shots that wear people down."
+                },
+                {
+                    name: "Joe Frazier",
+                    nickname: "Smokin' Joe",
+                    era: "Legendary swarmer and heavyweight champion",
+                    weight: 205,
+                    height: 71,
+                    style: "inside",
+                    personality: "relentless",
+                    pace: "relentless",
+                    range: "inside",
+                    weapon: "hook",
+                    defense: "head-movement",
+                    priority: "heart",
+                    traits: ["pressure", "left hook", "grit", "inside work"],
+                    bio: "Joe Frazier was all grit, pressure, and inside fighting. His bobbing style and crushing left hook made him one of the toughest men the heavyweight division has ever seen.",
+                    why: "Frazier is the match for fighters who want to wear people down up close and win through determination, pressure, and heart."
+                },
+                {
+                    name: "Deontay Wilder",
+                    nickname: "The Bronze Bomber",
+                    era: "Modern heavyweight knockout artist",
+                    weight: 214,
+                    height: 79,
+                    style: "slugger",
+                    personality: "fearless",
+                    pace: "slow",
+                    range: "outside",
+                    weapon: "cross",
+                    defense: "chin",
+                    priority: "power",
+                    traits: ["knockout power", "long range", "dangerous right hand", "patience"],
+                    bio: "Deontay Wilder may look patient for long stretches, but his right hand changes everything. His power and range make him dangerous even when he is being outboxed.",
+                    why: "Wilder fits fighters who believe one huge shot can end a fight and who trust their power above everything else."
+                },
+                {
+                    name: "Roberto Duran",
+                    nickname: "Hands of Stone",
+                    era: "Ferocious lightweight and all-time great",
+                    weight: 135,
+                    height: 67,
+                    style: "pressure",
+                    personality: "tough",
+                    pace: "balanced",
+                    range: "inside",
+                    weapon: "combination",
+                    defense: "counter",
+                    priority: "heart",
+                    traits: ["inside skill", "toughness", "craft", "combination punching"],
+                    bio: "Roberto Duran mixed technical skill with vicious aggression. He could out-think opponents, fight inside, and overwhelm people with toughness and layered offense.",
+                    why: "Duran is a match for fighters who want to be rough, skilled, and dangerous in close exchanges while still being smart."
+                },
+                {
+                    name: "Sugar Ray Leonard",
+                    nickname: "Sugar",
+                    era: "Brilliant blend of speed, power, and charisma",
+                    weight: 147,
+                    height: 70,
+                    style: "outboxer",
+                    personality: "showman",
+                    pace: "fast",
+                    range: "all-range",
+                    weapon: "combination",
+                    defense: "footwork",
+                    priority: "precision",
+                    traits: ["speed", "combination punching", "adaptability", "flash"],
+                    bio: "Sugar Ray Leonard combined speed, athleticism, and tactical intelligence with star power. He could box, brawl, burst into combinations, and change the rhythm of a fight at will.",
+                    why: "Leonard matches fighters who want style, speed, versatility, and the ability to shine in multiple types of fights."
+                },
+                {
+                    name: "Marvin Hagler",
+                    nickname: "Marvelous",
+                    era: "All-time middleweight king with brutal versatility",
+                    weight: 160,
+                    height: 69,
+                    style: "switch-hitter",
+                    personality: "disciplined",
+                    pace: "relentless",
+                    range: "all-range",
+                    weapon: "power",
+                    defense: "guard",
+                    priority: "heart",
+                    traits: ["durability", "versatility", "pressure", "conditioning"],
+                    bio: "Marvin Hagler was feared for discipline, endurance, and the ability to switch stances without losing danger. He could fight outside, inside, fast, slow, and still break opponents physically and mentally.",
+                    why: "Hagler fits fighters who value toughness, adaptability, and an all-business approach to breaking someone down."
+                },
+                {
+                    name: "Thomas Hearns",
+                    nickname: "The Hitman",
+                    era: "Tall, dangerous sniper with huge power",
+                    weight: 147,
+                    height: 73,
+                    style: "outboxer",
+                    personality: "patient",
+                    pace: "fast",
+                    range: "outside",
+                    weapon: "cross",
+                    defense: "footwork",
+                    priority: "power",
+                    traits: ["reach", "straight right", "sniping", "range control"],
+                    bio: "Thomas Hearns used exceptional length and one of boxing's most destructive right hands to dominate from distance. He was a tall technician who could end things instantly.",
+                    why: "Hearns is the right match for fighters who like range, long straight shots, and sharp attacks set up by distance."
+                },
+                {
+                    name: "Naoya Inoue",
+                    nickname: "The Monster",
+                    era: "Modern lower-weight knockout machine",
+                    weight: 122,
+                    height: 65,
+                    style: "technician",
+                    personality: "disciplined",
+                    pace: "fast",
+                    range: "mid",
+                    weapon: "combination",
+                    defense: "counter",
+                    priority: "power",
+                    traits: ["timing", "precision", "power", "sharp counters"],
+                    bio: "Naoya Inoue is one of the most feared fighters in the world because he combines technical precision with shocking power. He reads openings quickly, attacks with clean combinations, and breaks opponents down with ruthless accuracy.",
+                    why: "Inoue fits fighters who want elite technique, explosive timing, and real knockout danger without wasting motion."
+                },
+                {
+                    name: "Oleksandr Usyk",
+                    nickname: "The Cat",
+                    era: "Modern master technician and heavyweight champion",
+                    weight: 220,
+                    height: 75,
+                    style: "outboxer",
+                    personality: "disciplined",
+                    pace: "fast",
+                    range: "all-range",
+                    weapon: "combination",
+                    defense: "footwork",
+                    priority: "precision",
+                    traits: ["angles", "footwork", "engine", "adaptability"],
+                    bio: "Oleksandr Usyk wins with movement, stamina, and constant tactical adjustment. He takes away an opponent's comfort by changing angles, touching them with combinations, and staying mentally sharp over long fights.",
+                    why: "Usyk matches fighters who rely on high-level footwork, smart pressure, and technical adaptability."
+                },
+                {
+                    name: "Tyson Fury",
+                    nickname: "The Gypsy King",
+                    era: "Giant heavyweight with unusual movement and versatility",
+                    weight: 265,
+                    height: 81,
+                    style: "switch-hitter",
+                    personality: "showman",
+                    pace: "balanced",
+                    range: "all-range",
+                    weapon: "jab",
+                    defense: "footwork",
+                    priority: "control",
+                    traits: ["size", "feints", "adaptability", "ring control"],
+                    bio: "Tyson Fury stands out because he is huge, awkward, and surprisingly fluid. He can box from range, lean on opponents inside, and constantly disrupt timing with feints and movement.",
+                    why: "Fury is the fit for fighters who like control, versatility, and using unusual rhythm to break an opponent's game."
+                },
+                {
+                    name: "Artur Beterbiev",
+                    nickname: "The Knockout Machine",
+                    era: "Relentless modern light heavyweight champion",
+                    weight: 175,
+                    height: 72,
+                    style: "pressure",
+                    personality: "relentless",
+                    pace: "relentless",
+                    range: "mid",
+                    weapon: "power",
+                    defense: "guard",
+                    priority: "power",
+                    traits: ["physical pressure", "heavy hands", "balance", "damage"],
+                    bio: "Artur Beterbiev applies crushing pressure with disciplined mechanics and serious power in both hands. He does not waste much motion and steadily forces opponents into dangerous exchanges.",
+                    why: "Beterbiev fits fighters who want to march forward, stay physically strong, and overwhelm people with pure force."
+                },
+                {
+                    name: "Shakur Stevenson",
+                    nickname: "Fearless",
+                    era: "Elite modern defensive stylist",
+                    weight: 135,
+                    height: 68,
+                    style: "counterpuncher",
+                    personality: "patient",
+                    pace: "balanced",
+                    range: "outside",
+                    weapon: "defense",
+                    defense: "footwork",
+                    priority: "precision",
+                    traits: ["defense", "distance control", "accuracy", "calm"],
+                    bio: "Shakur Stevenson frustrates opponents with sharp defense, distance management, and clean scoring shots. He rarely gives away easy openings and forces people to fight on his terms.",
+                    why: "Stevenson matches fighters who want to win with control, patience, and high-level defensive awareness."
+                },
+                {
+                    name: "Vasiliy Lomachenko",
+                    nickname: "Loma",
+                    era: "Brilliant angle-based technician",
+                    weight: 135,
+                    height: 67,
+                    style: "technician",
+                    personality: "patient",
+                    pace: "fast",
+                    range: "all-range",
+                    weapon: "combination",
+                    defense: "footwork",
+                    priority: "precision",
+                    traits: ["angles", "footwork", "creativity", "combos"],
+                    bio: "Vasiliy Lomachenko became famous for making elite fighters look lost with footwork, angles, and creative combinations. He attacks from positions many fighters never even see coming.",
+                    why: "Lomachenko is the right match for fighters who value movement, creativity, and technical problem-solving."
+                },
+                {
+                    name: "Julio Cesar Chavez",
+                    nickname: "JC Chavez",
+                    era: "Legendary Mexican pressure fighter",
+                    weight: 140,
+                    height: 67,
+                    style: "pressure",
+                    personality: "tough",
+                    pace: "relentless",
+                    range: "inside",
+                    weapon: "combination",
+                    defense: "guard",
+                    priority: "heart",
+                    traits: ["body work", "pressure", "durability", "volume"],
+                    bio: "Julio Cesar Chavez was one of the best pressure fighters ever, known for constant body attacks, toughness, and the ability to drag opponents into exhausting wars.",
+                    why: "Chavez fits fighters who want to break people down with pressure, body punching, and nonstop determination."
+                },
+                {
+                    name: "Pernell Whitaker",
+                    nickname: "Sweet Pea",
+                    era: "Defensive wizard and slick southpaw legend",
+                    weight: 147,
+                    height: 66,
+                    style: "counterpuncher",
+                    personality: "showman",
+                    pace: "balanced",
+                    range: "mid",
+                    weapon: "defense",
+                    defense: "head-movement",
+                    priority: "precision",
+                    traits: ["slips", "reflexes", "craft", "counters"],
+                    bio: "Pernell Whitaker was one of the slickest defensive fighters ever. He made opponents miss by inches, stayed composed in the pocket, and countered with subtle, intelligent shots.",
+                    why: "Whitaker is a great match for fighters who want defensive style, reflexes, and smart counter punching."
+                },
+                {
+                    name: "Oscar De La Hoya",
+                    nickname: "The Golden Boy",
+                    era: "Popular star with speed and a dangerous left hook",
+                    weight: 147,
+                    height: 70,
+                    style: "outboxer",
+                    personality: "showman",
+                    pace: "fast",
+                    range: "mid",
+                    weapon: "hook",
+                    defense: "footwork",
+                    priority: "control",
+                    traits: ["left hook", "speed", "combination punching", "flash"],
+                    bio: "Oscar De La Hoya blended star power with real technical skill, especially his sharp left hook and quick combinations. He could box smartly and still attack with flair.",
+                    why: "De La Hoya fits fighters who like polished offense, hand speed, and a more dynamic, stylish attack."
+                },
+                {
+                    name: "David Benavidez",
+                    nickname: "The Mexican Monster",
+                    era: "Modern pressure fighter with huge output",
+                    weight: 168,
+                    height: 74,
+                    style: "pressure",
+                    personality: "fearless",
+                    pace: "relentless",
+                    range: "mid",
+                    weapon: "combination",
+                    defense: "guard",
+                    priority: "power",
+                    traits: ["volume", "pressure", "size", "aggression"],
+                    bio: "David Benavidez overwhelms opponents with size, pace, and nonstop combinations. He keeps people under fire and forces them to survive extended stretches of pressure.",
+                    why: "Benavidez matches fighters who want to throw in volume, keep opponents trapped, and win by drowning them in offense."
+                },
+                {
+                    name: "Terence Crawford",
+                    nickname: "Bud",
+                    era: "Modern pound-for-pound master and switch-hitter",
+                    weight: 147,
+                    height: 68,
+                    style: "switch-hitter",
+                    personality: "patient",
+                    pace: "balanced",
+                    range: "all-range",
+                    weapon: "combination",
+                    defense: "counter",
+                    priority: "precision",
+                    traits: ["adaptability", "timing", "switching stances", "finishing instinct"],
+                    bio: "Terence Crawford is dangerous because he can adapt in real time, switch stances, and punish mistakes with sharp counters and sudden offense. He often starts by reading opponents and finishes by taking them apart.",
+                    why: "Crawford is the fit for fighters who value adaptability, timing, and the ability to take over once they solve the puzzle."
+                }
+            ];
+
+            const form = document.getElementById("boxerQuiz");
+            const resultMount = document.getElementById("resultMount");
+            const resetButton = document.getElementById("resetQuiz");
+            const randomizeButton = document.getElementById("randomizeQuiz");
+
+            const randomMindsets = [
+                "I like to stay composed, read openings, and punish mistakes with clean shots.",
+                "I want to pressure people, break them down, and make them fight at my pace.",
+                "I trust my speed and movement to control the fight before exploding into combinations.",
+                "I like to stay tough, keep coming forward, and make opponents uncomfortable.",
+                "I want to stay technical, sharp, and disciplined while landing the cleaner punches.",
+                "I like to draw mistakes, counter hard, and take over once I understand the rhythm."
+            ];
+
+            function randomItem(items) {
+                return items[Math.floor(Math.random() * items.length)];
+            }
+
+            function randomNumber(min, max) {
+                return Math.floor(Math.random() * (max - min + 1)) + min;
+            }
+
+            function fillRandomProfile() {
+                document.getElementById("height").value = randomNumber(64, 79);
+                document.getElementById("weight").value = randomNumber(126, 240);
+                document.getElementById("style").value = randomItem(["pressure", "outboxer", "counterpuncher", "slugger", "switch-hitter", "technician", "inside"]);
+                document.getElementById("personality").value = randomItem(["disciplined", "fearless", "showman", "patient", "relentless", "tough"]);
+                document.getElementById("pace").value = randomItem(["slow", "balanced", "fast", "relentless"]);
+                document.getElementById("range").value = randomItem(["outside", "mid", "inside", "all-range"]);
+                document.getElementById("weapon").value = randomItem(["jab", "cross", "hook", "uppercut", "combination", "power", "defense"]);
+                document.getElementById("defense").value = randomItem(["head-movement", "guard", "footwork", "counter", "chin"]);
+                document.getElementById("mindset").value = randomItem(randomMindsets);
+
+                const priority = randomItem(["control", "power", "precision", "heart"]);
+                document.querySelectorAll('input[name="priority"]').forEach((radio) => {
+                    radio.checked = radio.value === priority;
+                });
+            }
+
+            function normalizeMindset(text) {
+                return (text || "").toLowerCase();
+            }
+
+            function traitBoost(userMindset, boxer) {
+                let score = 0;
+
+                boxer.traits.forEach((trait) => {
+                    const words = trait.toLowerCase().split(" ");
+                    if (words.some((word) => userMindset.includes(word))) {
+                        score += 2;
+                    }
+                });
+
+                if (userMindset.includes("aggressive") && ["pressure", "inside", "slugger"].includes(boxer.style)) {
+                    score += 2;
+                }
+
+                if (userMindset.includes("smart") || userMindset.includes("calm") || userMindset.includes("composed")) {
+                    if (["counterpuncher", "technician", "outboxer"].includes(boxer.style)) {
+                        score += 2;
+                    }
+                }
+
+                if (userMindset.includes("power")) {
+                    score += boxer.priority === "power" ? 2 : 0;
+                }
+
+                if (userMindset.includes("technical") || userMindset.includes("precise")) {
+                    score += boxer.priority === "precision" ? 2 : 0;
+                }
+
+                return score;
+            }
+
+            function scoreBoxer(user, boxer) {
+                let score = 0;
+
+                const weightGap = Math.abs(user.weight - boxer.weight);
+                const heightGap = Math.abs(user.height - boxer.height);
+
+                score += Math.max(0, 18 - weightGap * 0.35);
+                score += Math.max(0, 12 - heightGap * 1.2);
+
+                ["style", "personality", "pace", "range", "weapon", "defense", "priority"].forEach((key) => {
+                    if (user[key] === boxer[key]) {
+                        score += 12;
+                    }
+                });
+
+                score += traitBoost(user.mindset, boxer);
+                return score;
+            }
+
+            function buildWhyList(user, boxer) {
+                return [
+                    `Your build is close to a ${boxer.height}" / ${boxer.weight}-lb profile, which is a strong physical fit for ${boxer.name}.`,
+                    `You chose a ${user.style.replace("-", " ")} style, and ${boxer.name} is strongly identified with that type of ring approach.`,
+                    `Your personality and pace suggest a fighter with ${boxer.traits.slice(0, 2).join(" and ")}.`,
+                    `Your preferred weapon and defense line up with how ${boxer.name} usually controlled exchanges.`
+                ];
+            }
+
+            function renderResult(user, boxer, score, topThree) {
+                const whyList = buildWhyList(user, boxer).map((item) => `<li>${item}</li>`).join("");
+                const similarList = topThree.map((entry) => `<li><strong>${entry.boxer.name}</strong> (${Math.round(entry.score)} match score)</li>`).join("");
+
+                resultMount.className = "result-card";
+                resultMount.innerHTML = `
+                    <span class="match-label">Best Match Found</span>
+                    <h3>${boxer.name}</h3>
+                    <p class="boxer-title">${boxer.nickname} | ${boxer.era}</p>
+
+                    <div class="result-grid">
+                        <div class="stat">
+                            <span class="stat-label">Match Score</span>
+                            <span class="stat-value">${Math.round(score)}</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Primary Style</span>
+                            <span class="stat-value">${boxer.style.replace("-", " ")}</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Best Weapon</span>
+                            <span class="stat-value">${boxer.weapon.replace("-", " ")}</span>
+                        </div>
+                    </div>
+
+                    <p class="story">${boxer.bio}</p>
+
+                    <h4 class="section-title">Why You Got ${boxer.name}</h4>
+                    <p class="story">${boxer.why}</p>
+                    <ul class="why-list">${whyList}</ul>
+
+                    <h4 class="section-title">Closest Other Matches</h4>
+                    <ul class="similar-list">${similarList}</ul>
+
+                    <p class="database-note">
+                        This result came from comparing your answers to a built-in database of famous boxers including
+                        Ali, Tyson, Mayweather, Pacquiao, Canelo, Golovkin, Frazier, Wilder, Duran, Leonard, Hagler, and Hearns.
+                    </p>
+                `;
+            }
+
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+
+                const formData = new FormData(form);
+                const user = {
+                    height: Number(formData.get("height")),
+                    weight: Number(formData.get("weight")),
+                    style: formData.get("style"),
+                    personality: formData.get("personality"),
+                    pace: formData.get("pace"),
+                    range: formData.get("range"),
+                    weapon: formData.get("weapon"),
+                    defense: formData.get("defense"),
+                    priority: formData.get("priority"),
+                    mindset: normalizeMindset(formData.get("mindset"))
+                };
+
+                const ranked = boxerDatabase
+                    .map((boxer) => ({ boxer, score: scoreBoxer(user, boxer) }))
+                    .sort((a, b) => b.score - a.score);
+
+                renderResult(user, ranked[0].boxer, ranked[0].score, ranked.slice(0, 3));
+            });
+
+            resetButton.addEventListener("click", () => {
+                resultMount.className = "result-placeholder";
+                resultMount.innerHTML = `
+                    <p>
+                        This app compares your answers against a built-in database of famous fighters across multiple
+                        categories like size, style, mentality, pace, range, weapons, and defense. When you submit the quiz,
+                        it will return the boxer who matches you best and explain the fit in detail.
+                    </p>
+                `;
+            });
+
+            randomizeButton.addEventListener("click", () => {
+                fillRandomProfile();
+            });
+        </script>
+    </body>
+</html>
